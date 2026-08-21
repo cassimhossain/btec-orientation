@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTEC International Level 3 - Student Induction</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<script>
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  IMAGE VARIABLES - Replace the placeholder URLs below       ║
+// ║  with your own image URLs. Name describes the image type.   ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+const IMAGES = {
+  // Campus & School
+  campus_building:     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuuCflH-Xl7aVOkqwAnEGOARL72lXMH57MDjivNvwKAw&s=10",
+  campus_aerial:       "https://scontent.fisb1-2.fna.fbcdn.net/v/t39.30808-6/590919533_1195483139372477_853774014384075474_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1203&ctp=p720x720&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OstqhovdcUAQ7kNvwEQjPdD&_nc_oc=AdqNHPLkVX3XhlSayFoEwgeaFNVeWeH2qy4M8oz6ptrsdJvStTPCjmHfi4U0mHyw_z0&_nc_zt=23&_nc_ht=scontent.fisb1-2.fna&_nc_gid=k4Vn5ihAqOqSt5_12BZlIg&_nc_ss=7b289&oh=00_AQGOCVbp2S_TOanPOp7NTeS_q3d1k9L71Cf5hejLpSbWqw&oe=6A81CC7F",
+
+  // Students
+  students_classroom:  "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=3032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  students_group:      "https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&q=80",
+  student_writing:     "https://plus.unsplash.com/premium_photo-1664372145543-d60ba2756a7e?q=80&w=2338&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  student_presenting:  "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80",
+  student_laptop:      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80",
+  graduation:          "https://images.unsplash.com/photo-1623461487986-9400110de28e?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+  // Technology
+  tech_coding:         "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=2338&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  tech_cybersecurity:  "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
+  tech_robot:          "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80",
+  tech_data:           "https://plus.unsplash.com/premium_photo-1761148471313-5ed7d8fe8336?q=80&w=2671&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  tech_ai:             "https://as2.ftcdn.net/jpg/02/74/37/61/1000_F_274376116_HrntdIj1TmwmB6xUHzbdbTIRN32Iujn1.webp",
+  tech_web:            "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80",
+
+  // Business
+  business_office:     "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+  business_teamwork:   "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+  business_marketing:  "https://plus.unsplash.com/premium_photo-1664475926084-d20248544896?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  business_finance:    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80",
+
+  // Support & Career
+  career_path:         "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80",
+  university_campus:   "https://images.unsplash.com/photo-1583373834259-46cc92173cb7?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  counselling:         "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80",
+  internship:          "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80",
+  library_study:       "https://plus.unsplash.com/premium_photo-1677567996070-68fa4181775a?q=80&w=2344&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+  // Teachers — replace with your teacher photos
+  teacher_1:           "https://lh3.googleusercontent.com/d/1HMVbp8EMgqh8ZNeewte_ii0uwYQAtxLw",
+  teacher_2:           "https://lh3.googleusercontent.com/d/1JwNuYCuZ-uyE66AL3RZygSbeXcZ0GCJ9",
+  teacher_3:           "https://lh3.googleusercontent.com/d/1AR3yhxWFVx_0IZJklVMGE3FqQQWYBxN7",
+  teacher_4:           "https://via.placeholder.com/400x400/154D49/F2F0E8?text=Teacher+4",
+  teacher_5:           "https://lh3.googleusercontent.com/d/15an-SUk8G2084neJtPmCz7ncoxfDVamh",
+};
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0a0a0a;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+:root{
+  --t9:#0F3D3A;--t8:#154D49;--t7:#1A6059;--t6:#20756D;--t5:#2E9A8F;--t4:#4DB8AD;--t3:#86CEC5;--t2:#B5E0DA;--t1:#DEEDE9;--t05:#F0F7F5;
+  --g6:#9A7B2E;--g5:#B8953E;--g4:#D4B15A;--g3:#E0C97E;--g2:#EFE0B5;
+  --w:#FFF;--off:#F6F6F4;--ink:#1A2620;--ink7:rgba(26,38,32,.7);--ink4:rgba(26,38,32,.42);--ink2:rgba(26,38,32,.18);
+  --dk:#F2F0E8;--dk7:rgba(242,240,232,.72);--dk4:rgba(242,240,232,.42);
+  --sf:'Playfair Display',Georgia,serif;--sn:'Inter',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+/* ── DECK ── */
+.vp{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0a0a}
+.deck{position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw);overflow:hidden;background:var(--w);box-shadow:0 4px 120px rgba(0,0,0,.6);font-size:min(1.7vw,3vh)}
+.track{display:flex;height:100%;transition:transform .6s var(--ease)}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;display:flex}
+
+/* ── LAYOUTS ── */
+.s-full{flex-direction:column}
+.s-split{flex-direction:row}
+.s-body{display:flex;flex-direction:column;padding:4.5% 5%;position:relative;z-index:2}
+.s-full .s-body{width:100%;height:100%}
+.s-split .s-body{width:58%;height:100%}
+.s-split.img-left .s-body{order:2}
+.s-img{position:relative;overflow:hidden}
+.s-split .s-img{width:42%;height:100%}
+.s-split.img-left .s-img{order:1}
+.s-img img{width:100%;height:100%;object-fit:cover;display:block}
+.s-img .img-overlay{position:absolute;inset:0}
+.overlay-gradient-r{background:linear-gradient(90deg,rgba(0,0,0,.35) 0%,transparent 60%)}
+.overlay-gradient-l{background:linear-gradient(-90deg,rgba(0,0,0,.35) 0%,transparent 60%)}
+.overlay-dark{background:rgba(15,61,58,.55)}
+.overlay-light{background:rgba(255,255,255,.08)}
+
+/* ── BG ── */
+.bg-w{background:var(--w)}.bg-off{background:var(--off)}
+.bg-dk{background:linear-gradient(145deg,var(--t9),#0B2D2B);color:var(--dk)}
+.bg-tl{background:var(--t8);color:var(--dk)}
+
+/* ── COVER IMAGE BG ── */
+.s-cover{position:relative}
+.s-cover .cover-img{position:absolute;inset:0;z-index:0}
+.s-cover .cover-img img{width:100%;height:100%;object-fit:cover}
+.s-cover .cover-img::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(15,61,58,.92),rgba(11,45,43,.85))}
+.s-cover .s-body{z-index:2}
+
+/* ── TYPOGRAPHY ── */
+.kk{font-size:.72em;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.5em;display:inline-block}
+.kk-g{color:var(--g4)}.kk-t{color:var(--t6)}
+h2.tt{font-family:var(--sf);font-weight:700;font-size:2.5em;line-height:1.1;margin-bottom:.3em;color:var(--ink)}
+.bg-dk h2.tt,.bg-tl h2.tt,.s-cover h2.tt{color:var(--dk)}
+.sub{font-size:1em;line-height:1.55;color:var(--ink7);max-width:52ch;margin-bottom:.8em}
+.bg-dk .sub,.bg-tl .sub,.s-cover .sub{color:var(--dk7)}
+
+/* bullets */
+.bls{display:flex;flex-direction:column;gap:.45em}
+.bl{display:flex;gap:.6em;font-size:.92em;line-height:1.55;color:var(--ink)}
+.bl::before{content:"";flex:0 0 5px;height:5px;border-radius:50%;background:var(--t5);margin-top:.5em}
+.bg-dk .bl,.bg-tl .bl,.s-cover .bl{color:var(--dk7)}
+.bg-dk .bl::before,.bg-tl .bl::before,.s-cover .bl::before{background:var(--g4)}
+.bl b{color:var(--ink);font-weight:700}
+.bg-dk .bl b,.bg-tl .bl b,.s-cover .bl b{color:var(--dk)}
+
+/* cols */
+.cols{display:grid;gap:1em}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+
+/* cards */
+.cd{border-radius:10px;padding:1.1em 1em;display:flex;flex-direction:column}
+.cd-lt{background:var(--off);border:1px solid var(--ink2)}
+.cd-tl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.cd-pl{background:var(--t05);border:1px solid var(--t2)}
+.cd h4{font-family:var(--sf);font-size:1.05em;font-weight:700;margin-bottom:.3em;color:var(--ink)}
+.cd-tl h4{color:var(--dk)}
+.cd p{font-size:.85em;color:var(--ink7);line-height:1.5}
+.cd-tl p{color:var(--dk7)}
+.cd .ic{width:1.6em;height:1.6em;border-radius:50%;background:var(--t1);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.62em;color:var(--t7);margin-bottom:.45em}
+.cd-tl .ic{background:rgba(255,255,255,.12);color:var(--g3)}
+
+/* compare */
+.cmp{border-radius:10px;padding:1.2em 1.1em}
+.cmp h4{font-size:.68em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6em}
+.cmp.old{background:var(--off);border:1px solid var(--ink2)}.cmp.old h4{color:var(--ink4)}
+.cmp.new{background:var(--t9);color:var(--dk)}.cmp.new h4{color:var(--g3)}
+
+/* table */
+.mtb{width:100%;border-collapse:collapse;font-size:.82em}
+.mtb th,.mtb td{padding:.35em .5em;text-align:left;border-bottom:1px solid var(--ink2)}
+.mtb th{font-weight:700;color:var(--t7);font-size:.88em;letter-spacing:.06em;text-transform:uppercase}
+
+/* bar scale */
+.sc{display:flex;flex-direction:column;gap:.45em}
+.sr{display:grid;grid-template-columns:9em 1fr 7.5em;align-items:center;gap:.7em;font-size:.82em}
+.sr .nm{color:var(--ink7)}.sr.act .nm{color:var(--ink);font-weight:700}
+.bt{height:5px;background:var(--t1);border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px;background:var(--t5)}
+.sr.act .bf{background:var(--g5)}
+.sr .mt{color:var(--ink4);font-size:.88em;text-align:right}
+
+/* big stat */
+.bst{display:flex;align-items:baseline;gap:.5em;margin:.3em 0 .6em}
+.bst .n{font-family:var(--sf);font-weight:800;font-size:4em;line-height:1;color:var(--t6)}
+.bst .c{font-size:.88em;color:var(--ink7);max-width:14ch;line-height:1.35}
+
+/* grade row */
+.gr{display:flex;align-items:flex-start;gap:.7em;padding:.45em 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.gr:last-child{border-bottom:none}
+.gb{width:2em;height:2em;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--sf);font-weight:800;font-size:.78em;color:var(--w);flex-shrink:0}
+.gi{flex:1}.gi strong{font-size:.9em;color:var(--dk);display:block;margin-bottom:.1em}
+.gi span{font-size:.8em;color:var(--dk7);line-height:1.4}
+
+/* note/pill */
+.nt{font-size:.8em;color:var(--ink4);border-left:2px solid var(--t4);padding-left:.6em;margin-top:.5em;line-height:1.5;font-style:italic}
+.bg-dk .nt,.bg-tl .nt,.s-cover .nt{color:var(--dk4);border-color:var(--g4)}
+.pill{background:var(--t05);border-radius:8px;padding:.6em .9em;font-size:.85em;color:var(--t9);font-weight:600;margin-top:auto}
+
+/* info row */
+.ir{display:flex;gap:2.2em;margin-top:auto}
+.ii .lb{font-size:.58em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g4);margin-bottom:.1em}
+.ii .vl{font-size:1em;font-weight:700;color:var(--dk)}
+
+/* decos */
+.deco{position:absolute;top:-14%;right:-8%;z-index:1;pointer-events:none}
+.deco .d1{width:24em;height:24em;border-radius:50%;background:var(--t7);opacity:.25;position:absolute;top:0;right:0}
+.deco .d2{width:16em;height:16em;border-radius:50%;background:var(--t6);opacity:.2;position:absolute;top:3em;right:2em}
+
+/* footer */
+.sf{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 5% 2%;font-size:.58em;color:var(--ink4);z-index:5}
+.bg-dk .sf,.bg-tl .sf,.s-cover .sf{color:var(--dk4)}
+
+/* ── ANIMATIONS ── */
+.slide .an{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.slide.is-on .an{opacity:1;transform:translateY(0)}
+.slide.is-on .an:nth-child(1){transition-delay:.05s}
+.slide.is-on .an:nth-child(2){transition-delay:.12s}
+.slide.is-on .an:nth-child(3){transition-delay:.19s}
+.slide.is-on .an:nth-child(4){transition-delay:.26s}
+.slide.is-on .an:nth-child(5){transition-delay:.33s}
+.slide.is-on .an:nth-child(6){transition-delay:.4s}
+.slide.is-on .an:nth-child(7){transition-delay:.47s}
+
+.slide .an-img{opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.slide.is-on .an-img{opacity:1;transform:scale(1)}
+
+.slide .an-l{opacity:0;transform:translateX(-24px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.slide.is-on .an-l{opacity:1;transform:translateX(0);transition-delay:.1s}
+.slide .an-r{opacity:0;transform:translateX(24px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.slide.is-on .an-r{opacity:1;transform:translateX(0);transition-delay:.1s}
+
+@media(prefers-reduced-motion:reduce){.slide .an,.slide .an-img,.slide .an-l,.slide .an-r{opacity:1;transform:none;transition:none}}
+
+/* ── NAV ── */
+.nav{position:fixed;bottom:1.2em;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.5em;z-index:100;background:rgba(15,61,58,.93);padding:.35em .6em;border-radius:999px;backdrop-filter:blur(10px)}
+.nav button{width:1.8em;height:1.8em;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:var(--dk);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.nav button:hover{background:rgba(255,255,255,.22)}.nav button:disabled{opacity:.25;cursor:default}
+.nav button svg{width:.9em;height:.9em}
+.nav .ds{display:flex;gap:4px}
+.nav .d{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25);border:none;padding:0;cursor:pointer;transition:all .2s}
+.nav .d.on{background:var(--g4);transform:scale(1.5)}
+.nav .ct{font-size:.62em;color:var(--dk7);min-width:3.2em;text-align:center}
+.prg{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:rgba(0,0,0,.12)}
+.prg-f{height:100%;background:var(--g5);transition:width .5s var(--ease)}
+
+/* section label */
+.sl{font-size:.68em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t6);margin-bottom:.5em;padding-bottom:.35em;border-bottom:1px solid var(--ink2)}
+
+/* watermark */
+.watermark{position:fixed;bottom:6em;right:1.5em;z-index:90;font-family:var(--sn);font-size:11px;color:rgba(26,38,32,.35);letter-spacing:.04em;text-align:right;line-height:1.4;pointer-events:none;font-weight:500}
+.bg-dk .watermark,.bg-tl .watermark{color:rgba(242,240,232,.15)}
+
+/* outline button */
+.outline-btn{position:fixed;top:1.2em;right:1.5em;z-index:101;background:rgba(15,61,58,.88);color:var(--dk);border:none;padding:.45em .9em;border-radius:999px;font-family:var(--sn);font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;gap:.4em;transition:background .2s,transform .2s}
+.outline-btn:hover{background:rgba(15,61,58,1);transform:translateY(-1px)}
+.outline-btn svg{width:14px;height:14px}
+
+/* outline overlay */
+.outline-ov{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);display:flex;justify-content:flex-end}
+.outline-ov.open{opacity:1;pointer-events:auto}
+.outline-panel{width:min(420px,88vw);height:100%;background:var(--w);box-shadow:-8px 0 40px rgba(0,0,0,.25);transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column;overflow:hidden}
+.outline-ov.open .outline-panel{transform:translateX(0)}
+.outline-head{display:flex;justify-content:space-between;align-items:center;padding:1.2em 1.4em;border-bottom:1px solid var(--ink2)}
+.outline-head span{font-family:var(--sn);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4)}
+.outline-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink2);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.outline-close:hover{background:var(--off)}
+.outline-list{flex:1;overflow-y:auto;padding:.4em 0}
+.outline-list button{width:100%;text-align:left;background:none;border:none;color:var(--ink);padding:.7em 1.4em;display:flex;align-items:baseline;gap:.9em;cursor:pointer;transition:background .15s;font-family:var(--sn);border-bottom:1px solid var(--ink2)}
+.outline-list button:last-child{border-bottom:none}
+.outline-list button:hover{background:var(--t05)}
+.outline-list button.ol-active{background:var(--t1)}
+.ol-num{font-size:11px;font-weight:700;color:var(--ink4);min-width:1.6em;flex-shrink:0}
+.ol-title{font-size:14px;font-weight:500;color:var(--ink);line-height:1.35}
+
+/* teacher cards */
+.teachers{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2em;flex:1;align-items:start;justify-items:center;padding-top:.5em}
+.tcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35em;width:100%}
+.tcard .timg{width:8em;height:8em;border-radius:50%;overflow:hidden;border:3px solid var(--t4);box-shadow:0 6px 24px rgba(0,0,0,.12);margin-bottom:.4em;flex-shrink:0}
+.tcard .timg img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .tname{font-family:var(--sf);font-weight:700;font-size:1em;color:var(--ink)}
+.tcard .trole{font-size:.75em;font-weight:600;color:var(--t6);letter-spacing:.06em;text-transform:uppercase}
+.tcard .tintro{font-size:.75em;color:var(--ink7);line-height:1.45;max-width:22ch;margin-top:.15em}
+
+/* responsive */
+@media(max-width:900px){.s-split{flex-direction:column}.s-split .s-body,.s-split .s-img{width:100%}.s-split .s-img{height:35%}.c2,.c3{grid-template-columns:1fr}}
+@media(max-width:600px){.s-body{padding:5% 4.5%;font-size:clamp(11px,2.5vw,15px)}h2.tt{font-size:1.8em}}
+</style>
+</head>
+<body>
+<div class="prg"><div class="prg-f" id="pf"></div></div>
+<div class="vp"><div class="deck"><div class="track" id="track">
+
+<!-- S1 - TITLE -->
+<section class="slide s-full s-cover bg-dk"><div class="cover-img"><img data-key="campus_building" alt=""></div><div class="deco"><div class="d1"></div><div class="d2"></div></div><div class="s-body"><p class="kk kk-g an">Pearson BTEC International · Level 3</p><h2 class="tt an" style="font-size:2.6em;max-width:13ch">Student Induction &amp; Orientation</h2><p class="sub an" style="margin-bottom:auto">BTEC IT &amp; BTEC Business - Extended Diploma</p><div class="ir an"><div class="ii"><div class="lb">Centre</div><div class="vl">Pak-Turk Maarif</div></div><div class="ii"><div class="lb">Level</div><div class="vl">3</div></div><div class="ii"><div class="lb">Duration</div><div class="vl">2 Years</div></div><div class="ii"><div class="lb">Awarding Body</div><div class="vl">Pearson</div></div></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></section>
+
+<!-- S2 - WHAT IS BTEC -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">Foundations</p><h2 class="tt an">What is BTEC?</h2><p class="sub an">A globally recognised, Pearson-awarded qualification - built around doing, not memorising.</p><div class="bls an"><div class="bl"><span><b>Pearson-awarded.</b> Developed and certificated by the world's largest education company - recognised by universities and employers across the UK, Europe, Asia, and Middle East.</span></div><div class="bl"><span><b>Vocational and applied.</b> Content is co-designed with employers, universities and professional bodies, so it stays relevant to real careers.</span></div><div class="bl"><span><b>Assignment-based.</b> No sit-down exams. You build evidence through projects, reports, case studies and practical work.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="students_classroom" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S3 - KEY FEATURES -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="student_laptop" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">Foundations</p><h2 class="tt an">Key Features of BTEC</h2><div class="bls an"><div class="bl"><span><b>Industry-designed content.</b> Units are built with employers like Microsoft, and align with professional certifications.</span></div><div class="bl"><span><b>Continuous assessment.</b> Evidence is built across two years - no single make-or-break exam day.</span></div><div class="bl"><span><b>Equivalent to 3 A-Levels.</b> The Extended Diploma (1,080 GLH) is large enough to meet university entry requirements on its own.</span></div><div class="bl"><span><b>Five qualification sizes.</b> From a small Certificate (0.5 A-Level) to your Extended Diploma (3 A-Levels).</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S4 - BTEC vs A-LEVELS -->
+<section class="slide s-full bg-w"><div class="s-body"><p class="kk kk-t an">How Assessment Differs</p><h2 class="tt an">BTEC vs. A-Levels &amp; Matric / FSc</h2><div class="cols c2 an" style="flex:1"><div class="cmp old" style="background-color:#EEF1F5;border:1px solid #D8E0E8;border-radius:8px;"><h4 style="color:#3A4653;">Edexcel / A-Levels / Matric</h4><div class="bls"><div class="bl"><span>Timed, closed-book exams at end of course.</span></div><div class="bl"><span>Grade depends on one exam per subject.</span></div><div class="bl"><span>Focus on theoretical knowledge &amp; exam technique.</span></div><div class="bl"><span>Academic, discipline-specific content.</span></div></div></div><div class="cmp new" style="background-color:#EEF1F5;border:1px solid #D8E0E8;border-radius:8px;"><h4 style="color:#3A4653;">BTEC - Your Route</h4><div class="bls"><div class="bl"><span>Continuous assignments - reports, projects, presentations.</span></div><div class="bl"><span>Evidence built over two years; no single exam day.</span></div><div class="bl"><span>Applied, practical, vocational skills alongside theory.</span></div><div class="bl"><span>Industry-designed content for real-world readiness.</span></div></div></div></div><div class="nt an">Coming from A-Levels or Matric / FSc? You're trading exam revision for research, drafting and deadline management - a different rhythm, not harder or easier.</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+<!-- S5 - QUALIFICATION SIZES -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">At a Glance</p><h2 class="tt an">Qualification Sizes</h2><p class="sub an">Five sizes - you're on the biggest one.</p><div class="sc an"><div class="sr"><span class="nm">Certificate</span><div class="bt"><div class="bf" style="width:17%"></div></div><span class="mt">180 GLH · 0.5 A-Level</span></div><div class="sr"><span class="nm">Subsidiary Diploma</span><div class="bt"><div class="bf" style="width:33%"></div></div><span class="mt">360 GLH · 1 A-Level</span></div><div class="sr"><span class="nm">Foundation Diploma</span><div class="bt"><div class="bf" style="width:50%"></div></div><span class="mt">540 GLH · 1.5 A-Levels</span></div><div class="sr"><span class="nm">Diploma</span><div class="bt"><div class="bf" style="width:67%"></div></div><span class="mt">720 GLH · 2 A-Levels</span></div><div class="sr act"><span class="nm">Extended Diploma - You</span><div class="bt"><div class="bf" style="width:100%"></div></div><span class="mt">1,080 GLH · 3 A-Levels</span></div></div><div class="pill an">You ▸ Extended Diploma = 1,080 Guided Learning Hours over 2 years = 3 A-Levels</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="library_study" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S6 - IT UNITS YEAR 1 -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="tech_coding" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">BTEC IT Programme</p><h2 class="tt an">IT Units - Year 1</h2><p class="sub an">3 mandatory + optional units across 25 available.</p><div class="bls an" style="gap:.35em"><div class="bl"><span><b>Unit 1</b> - IT Systems: Strategy, Management &amp; Infrastructure <b>(M)</b></span></div><div class="bl"><span><b>Unit 4</b> - Programming</span></div><div class="bl"><span><b>Unit 9</b> - IT Project Management</span></div><div class="bl"><span><b>Unit 13</b> - Software Testing</span></div><div class="bl"><span><b>Unit 18</b> - The Internet of Things</span></div><div class="bl"><span><b>Unit 21</b> - Introduction to Artificial Intelligence</span></div><div class="bl"><span><b>Unit 22</b> - Introduction to Robotics &amp; Automation</span></div></div><div class="nt an" style="font-style:normal">(M) = Mandatory unit</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S7 - IT UNITS YEAR 2 -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">BTEC IT Programme</p><h2 class="tt an">IT Units - Year 2</h2><div class="bls an" style="gap:.35em"><div class="bl"><span><b>Unit 6</b> - Website Development <b>(M)</b></span></div><div class="bl"><span><b>Unit 11</b> - Cyber Security &amp; Incident Management <b>(M)</b></span></div><div class="bl"><span><b>Unit 2</b> - Creating Systems to Manage Information</span></div><div class="bl"><span><b>Unit 3</b> - Using Social Media in Business</span></div><div class="bl"><span><b>Unit 10</b> - Big Data &amp; Business Analytics</span></div><div class="bl"><span><b>Unit 16</b> - Digital 2D &amp; 3D Graphics</span></div><div class="bl"><span><b>Unit 17</b> - Digital Animation &amp; Effects</span></div></div><div class="nt an" style="font-style:normal">(M) = Mandatory unit · All others are optional but required for your programme</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="tech_cybersecurity" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S8 - BUSINESS UNITS Y1 -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="business_office" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">BTEC Business Programme</p><h2 class="tt an">Business Units - Year 1</h2><div class="bls an" style="gap:.35em"><div class="bl"><span><b>Unit 1</b> - Exploring Business <b>(M)</b></span></div><div class="bl"><span><b>Unit 3</b> - Business Finance</span></div><div class="bl"><span><b>Unit 4</b> - Managing an Event</span></div><div class="bl"><span><b>Unit 6</b> - Principles of Management</span></div><div class="bl"><span><b>Unit 8</b> - Human Resources</span></div><div class="bl"><span><b>Unit 12</b> - Financial Statements</span></div><div class="bl"><span><b>Unit 17</b> - Digital Marketing</span></div></div><div class="nt an" style="font-style:normal">(M) = Mandatory unit</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S9 - BUSINESS UNITS Y2 -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">BTEC Business Programme</p><h2 class="tt an">Business Units - Year 2</h2><div class="bls an" style="gap:.35em"><div class="bl"><span><b>Unit 2</b> - Research &amp; Plan a Marketing Campaign <b>(M)</b></span></div><div class="bl"><span><b>Unit 5</b> - International Business</span></div><div class="bl"><span><b>Unit 7</b> - Business Decision Making</span></div><div class="bl"><span><b>Unit 23</b> - Work Experience in Business</span></div><div class="bl"><span><b>Unit 24</b> - Branding</span></div><div class="bl"><span><b>Unit 30</b> - Career Planning</span></div><div class="bl"><span><b>Unit 31</b> - Effective Project Management</span></div><div class="bl"><span><b>Unit 32</b> - Business &amp; Environmental Sustainability</span></div></div><div class="nt an" style="font-style:normal">(M) = Mandatory unit</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="business_marketing" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S10 - HOW ASSESSMENT WORKS -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="student_writing" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">Assessment</p><h2 class="tt an">The Assignment Brief</h2><p class="sub an">All units are internally assessed - here's what that means.</p><div class="bls an"><div class="bl"><span><b>A vocational scenario.</b> Each brief poses a real-world problem - you research, plan, and deliver a solution, not answer exam questions.</span></div><div class="bl"><span><b>Clear requirements.</b> Start date, completion date, tasks, and the criteria you'll be marked against - all defined upfront.</span></div><div class="bl"><span><b>Issued after teaching.</b> You receive the brief only after the content for that unit has been fully taught.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S11 - TYPES OF EVIDENCE -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">Assessment</p><h2 class="tt an">Evidence You Submit</h2><p class="sub an">Variety is expected - not just essays.</p><div class="cols c2 an" style="flex:1"><div class="cd cd-lt"><div class="ic">W</div><h4>Written Evidence</h4><p>Reports, case studies, research papers, reflective journals, business plans, technical documentation.</p></div><div class="cd cd-lt"><div class="ic">P</div><h4>Practical Evidence</h4><p>Presentations with assessor questioning, practical demonstrations, observation records, project deliverables.</p></div></div><div class="nt an">Some mandatory units use a Pearson Set Assignment (PSA) - the same brief issued nationally, marked by your teacher, verified externally by Pearson.</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="student_presenting" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S12 - ASSIGNMENT RULES -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="library_study" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">Assessment</p><h2 class="tt an">Assignment Rules</h2><div class="bls an"><div class="bl"><span><b>Independence.</b> Once a brief is issued, you work independently. No teacher feedback on progress during assessment.</span></div><div class="bl"><span><b>Authenticity.</b> All evidence must be your own. You sign a declaration with every submission.</span></div><div class="bl"><span><b>Referencing.</b> Every source must be cited. Unreferenced sources = plagiarism.</span></div><div class="bl"><span><b>One submission.</b> You submit once - this is not a draft process.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S13 - GRADING INTRO -->
+<section class="slide s-full bg-tl"><div class="s-body"><p class="kk kk-g an">Unit Grading</p><h2 class="tt an" style="font-size:2.3em">Pass. Merit. Distinction.</h2><p class="sub an">Every unit is graded against fixed written criteria - not curved against classmates.</p><div class="an" style="flex:1;display:flex;flex-direction:column;gap:.12em"><div class="gr"><div class="gb" style="background:#2A4E4A">U</div><div class="gi"><strong>Unclassified</strong><span>Has not met the Pass criteria. No grade awarded.</span></div></div><div class="gr"><div class="gb" style="background:var(--t5)">P</div><div class="gi"><strong>Pass</strong><span>All Pass criteria met for every learning aim. Demonstrates Level 3 knowledge and skills.</span></div></div><div class="gr"><div class="gb" style="background:var(--t3)">M</div><div class="gi"><strong>Merit</strong><span>All Pass + Merit criteria met. Deeper analysis, application, and understanding.</span></div></div><div class="gr"><div class="gb" style="background:var(--g5)">D</div><div class="gi"><strong>Distinction</strong><span>All Pass + Merit + Distinction criteria met. Outstanding, independent, critical work.</span></div></div></div><div class="nt an">Criteria are hierarchical: Distinction is built on top of Merit and Pass - you cannot skip ahead.</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S14 - OVERALL GRADE + POINTS -->
+<section class="slide s-full bg-w"><div class="s-body"><p class="kk kk-t an">Overall Grade</p><h2 class="tt an">Your Qualification Grade</h2><p class="sub an">Unit grades aggregate into a single qualification grade. Extended Diploma: PPP → DDD.</p><div class="cols c2 an" style="flex:1"><div><h4 class="sl">Points Per Unit Grade</h4><table class="mtb"><thead><tr><th>Grade</th><th>60 GLH</th><th>90 GLH</th><th>120 GLH</th></tr></thead><tbody><tr><td>Pass</td><td>6</td><td>9</td><td>12</td></tr><tr><td>Merit</td><td>10</td><td>15</td><td>20</td></tr><tr><td>Distinction</td><td>16</td><td>24</td><td>32</td></tr></tbody></table></div><div><h4 class="sl">Extended Diploma Thresholds</h4><table class="mtb"><thead><tr><th>Grade</th><th>Min Points</th></tr></thead><tbody><tr><td>PPP</td><td>108</td></tr><tr><td>MMM</td><td>156</td></tr><tr><td>DDD</td><td>216</td></tr></tbody></table></div></div><div class="bls an" style="gap:.3em;margin-top:.5em"><div class="bl"><span><b>Mandatory units must be passed.</b> A fail = no qualification, regardless of points.</span></div><div class="bl"><span><b>Compensation.</b> Up to 180 GLH of optional units may be Unclassified - mandatory units have zero tolerance.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S15 - DEADLINES -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">Submissions</p><h2 class="tt an">Deadlines Matter</h2><div class="bls an"><div class="bl"><span><b>Fixed deadline.</b> Set when the brief is issued - you know from day one.</span></div><div class="bl"><span><b>Late = risk.</b> Missing without authorised extension may lose your resubmission right.</span></div><div class="bl"><span><b>Ask before, not after.</b> Extensions need a legitimate reason and must be requested in advance.</span></div><div class="bl"><span><b>Signed declaration.</b> Every submission confirms the work is yours and all sources are referenced.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="career_path" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S16 - RESUBMISSION -->
+<section class="slide s-full bg-w"><div class="s-body"><p class="kk kk-t an">Second Chances</p><h2 class="tt an">Resubmission &amp; Retake</h2><p class="sub an">Limited - not guaranteed, and they come with conditions.</p><div class="cols c2 an" style="flex:1"><div class="cd cd-lt"><h4>Resubmission</h4><div class="bls" style="gap:.3em"><div class="bl"><span>Approved by Lead Internal Verifier - not automatic.</span></div><div class="bl"><span>Within <b>15 working days</b> of feedback.</span></div><div class="bl"><span>Only if original deadline was met.</span></div><div class="bl"><span>Not available for plagiarised work.</span></div><div class="bl"><span>Same assignment brief used.</span></div></div></div><div class="cd cd-lt"><h4>Retake</h4><div class="bls" style="gap:.3em"><div class="bl"><span>Exceptional circumstances only.</span></div><div class="bl"><span>Brand-new assignment brief.</span></div><div class="bl"><span><b>Capped at Pass</b> - no Merit or Distinction.</span></div><div class="bl"><span>One retake per unit, same academic year.</span></div><div class="bl"><span>Last resort, not standard.</span></div></div></div></div><div class="pill an">Treat your first submission as your only submission. The safety net is narrow.</div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S17 - ATTENDANCE -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="students_group" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">Expectations</p><h2 class="tt an">Attendance</h2><div class="bst an"><span class="n">85%</span><span class="c">minimum attendance required</span></div><div class="bls an"><div class="bl"><span><b>Below 85% puts your qualification at risk.</b> BTEC is continuous - miss sessions and you miss content you need for assignments.</span></div><div class="bl"><span><b>Absences must be authorised.</b> Genuine illness or emergencies - communicated in advance where possible.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S18 - PROFESSIONALISM -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">Expectations</p><h2 class="tt an">Professionalism</h2><p class="sub an">BTEC builds workplace-ready behaviour, not just subject knowledge.</p><div class="bls an"><div class="bl"><span><b>Punctuality &amp; preparedness.</b> Arrive on time, materials ready, engaged in learning.</span></div><div class="bl"><span><b>Teacher availability hours.</b> Set hours for 1:1 support - these will be shared with you.</span></div><div class="bl"><span><b>Monthly progress reports.</b> Tracked and sent to your parents. Stay on top of work so there are no surprises.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="business_teamwork" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S19 - ACADEMIC INTEGRITY 1 -->
+<section class="slide s-full s-cover bg-dk"><div class="cover-img"><img data-key="tech_data" alt=""><div class="img-overlay" style="background:rgba(15,61,58,.88)"></div></div><div class="s-body"><p class="kk kk-g an">Academic Integrity</p><h2 class="tt an" style="font-size:2.3em">Your Work Must Be<br>Your Work.</h2><p class="sub an">BTEC is assignment-based - if the work isn't yours, the grade isn't yours.</p><div class="bls an"><div class="bl"><span><b>Plagiarism.</b> Presenting someone else's words, work, or ideas as your own - from any source - is malpractice.</span></div><div class="bl"><span><b>AI-generated content = plagiarism.</b> Submitting text, code, or analysis from AI tools without independent input or attribution is treated the same way.</span></div><div class="bl"><span><b>Referencing is mandatory.</b> If you use it, cite it. If you can't cite it, don't submit it.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S20 - ACADEMIC INTEGRITY 2 -->
+<section class="slide s-split bg-dk"><div class="s-body"><p class="kk kk-g an">Academic Integrity</p><h2 class="tt an">Consequences</h2><div class="bls an"><div class="bl"><span><b>Formal investigation.</b> Suspected malpractice triggers an official process - not a quiet conversation.</span></div><div class="bl"><span><b>Voided work.</b> Penalties can include voiding the assignment, the unit, or the entire qualification.</span></div><div class="bl"><span><b>Pearson involvement.</b> Malpractice may be reported to the awarding body, who can impose sanctions beyond the centre's decision.</span></div><div class="bl"><span><b>Every submission carries a signed authenticity declaration.</b> You confirm the work is yours every time.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="tech_ai" alt=""><div class="img-overlay overlay-dark"></div></div></section>
+
+<!-- S21 - WHY BTEC 1 -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="graduation" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">Value</p><h2 class="tt an">Why Choose BTEC?</h2><div class="cols c2 an" style="flex:1"><div class="cd cd-lt"><div class="ic">G</div><h4>Globally Recognised</h4><p>Accepted by universities and employers worldwide - equivalent to A-Levels for admissions.</p></div><div class="cd cd-lt"><div class="ic">R</div><h4>Real-World Skills</h4><p>Critical thinking, teamwork, communication and problem-solving - developed through applied tasks.</p></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S22 - WHY BTEC 2 -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">Value</p><h2 class="tt an">More Reasons to Choose BTEC</h2><div class="cols c2 an" style="flex:1"><div class="cd cd-lt"><div class="ic">C</div><h4>Confidence &amp; Creativity</h4><p>Enhances confidence, creativity, and critical thinking. You're graded on doing, not just knowing.</p></div><div class="cd cd-lt"><div class="ic">I</div><h4>Industry Certifications</h4><p>BTEC IT aligns with Microsoft Azure Fundamentals and Azure Data Fundamentals - a professional edge.</p></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="tech_robot" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S23 - LIFE AFTER: UNIVERSITY -->
+<section class="slide s-split img-left bg-w"><div class="s-img"><img class="an-img" data-key="university_campus" alt=""><div class="img-overlay overlay-gradient-l"></div></div><div class="s-body"><p class="kk kk-t an">Pathways</p><h2 class="tt an">Higher Education</h2><p class="sub an">Your Extended Diploma meets entry requirements for many undergraduate courses.</p><div class="bls an"><div class="bl"><span><b>IT routes:</b> BSc Computer Science, Cybersecurity, Data Science, Software Engineering, AI, Network Engineering.</span></div><div class="bl"><span><b>Business routes:</b> BA/BSc Business Management, Accounting &amp; Finance, Marketing, HR, Entrepreneurship.</span></div><div class="bl"><span><b>HNC / HND</b> in Computing, Engineering, or Business - shorter vocational degrees.</span></div><div class="bl"><span>Recognised by universities across the UK, Europe, Turkey, and internationally - including Russell Group.</span></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S24 - LIFE AFTER: EMPLOYMENT -->
+<section class="slide s-split bg-w"><div class="s-body"><p class="kk kk-t an">Pathways</p><h2 class="tt an">Direct Employment</h2><p class="sub an">BTEC is designed to make you work-ready from day one.</p><div class="cols c2 an"><div><h4 class="sl">IT Roles</h4><div class="bls" style="gap:.3em"><div class="bl"><span>Junior Developer</span></div><div class="bl"><span>IT Support Technician</span></div><div class="bl"><span>Cybersecurity Analyst</span></div><div class="bl"><span>Data Analyst</span></div><div class="bl"><span>Web Developer</span></div></div></div><div><h4 class="sl">Business Roles</h4><div class="bls" style="gap:.3em"><div class="bl"><span>Marketing Coordinator</span></div><div class="bl"><span>HR Assistant</span></div><div class="bl"><span>Accounts Assistant</span></div><div class="bl"><span>Project Coordinator</span></div><div class="bl"><span>Events Manager</span></div></div></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div><div class="s-img"><img class="an-img" data-key="internship" alt=""><div class="img-overlay overlay-gradient-r"></div></div></section>
+
+<!-- S25 - SUPPORT -->
+<section class="slide s-full bg-w"><div class="s-body"><p class="kk kk-t an">Your Support System</p><h2 class="tt an">Support at Pak-Turk Maarif</h2><div class="cols c3 an" style="flex:1;gap:.8em"><div class="cd cd-lt"><div class="ic">C</div><h4>Career Counselling</h4><p>Individualised guidance on higher education, scholarships, and university applications.</p></div><div class="cd cd-lt"><div class="ic">I</div><h4>Internships</h4><p>Hands-on industry exposure and practical skills development for your future career.</p></div><div class="cd cd-lt"><div class="ic">S</div><h4>Scholarships</h4><p>Financial support and scholarship guidance to secure the best opportunities.</p></div></div><div class="cols c2 an" style="gap:.8em;margin-top:.6em"><div class="cd cd-pl"><h4 style="font-size:.82em">Monthly Progress Reports</h4><p>Regular tracking shared with parents - everyone stays informed.</p></div><div class="cd cd-pl"><h4 style="font-size:.82em">Teacher Availability Hours</h4><p>Dedicated 1:1 time for academic support outside of class.</p></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S26 - KEY TAKEAWAYS -->
+<section class="slide s-full bg-tl"><div class="s-body"><p class="kk kk-g an">Summary</p><h2 class="tt an">Key Takeaways</h2><div class="cols c2 an" style="flex:1;gap:.8em"><div class="cd cd-tl"><div class="ic">1</div><h4>Assignment-Based</h4><p>No exams. Your grade is built through continuous evidence - reports, projects, presentations.</p></div><div class="cd cd-tl"><div class="ic">2</div><h4>Deadlines are Final</h4><p>Fixed dates, one submission, limited resubmission. Treat every deadline as non-negotiable.</p></div><div class="cd cd-tl"><div class="ic">3</div><h4>Integrity is Everything</h4><p>Your work must be yours. AI content and plagiarism = malpractice with serious consequences.</p></div><div class="cd cd-tl"><div class="ic">4</div><h4>85% Attendance</h4><p>Show up, be professional. Missing class = missing content you need for assignments.</p></div><div class="cd cd-tl"><div class="ic">5</div><h4>P → M → D</h4><p>Grading is hierarchical. Distinction requires Pass + Merit first. Every mandatory unit must pass.</p></div><div class="cd cd-tl"><div class="ic">6</div><h4>It Opens Doors</h4><p>University, employment, certifications - BTEC Level 3 is your launchpad.</p></div></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></div></section>
+
+<!-- S27 — MEET YOUR TEACHERS -->
+<section class="slide s-full bg-w"><div class="s-body">
+  <p class="kk kk-t an">Your Team</p>
+  <h2 class="tt an">Meet Your Teachers</h2>
+  <p class="sub an">Your guides for the next two years - reach out during availability hours.</p>
+  <div class="teachers an">
+    <div class="tcard">
+      <div class="timg"><img data-key="teacher_1" alt=""></div>
+      <div class="tname">Qasim Mushtaq</div>
+      <div class="trole">BTEC Coordinator</div>
+    </div>
+    <div class="tcard">
+      <div class="timg"><img data-key="teacher_2" alt=""></div>
+      <div class="tname">Umer Raja</div>
+      <div class="trole">BTEC IT</div>
+    </div>
+    <div class="tcard">
+      <div class="timg"><img data-key="teacher_3" alt=""></div>
+      <div class="tname">Danial</div>
+      <div class="trole">BTEC IT</div>
+    </div>
+    <div class="tcard">
+      <div class="timg"><img data-key="teacher_4" alt=""></div>
+      <div class="tname">Ms. Fatima</div>
+      <div class="trole">BTEC Business</div>
+    </div>
+    <div class="tcard">
+      <div class="timg"><img data-key="teacher_5" alt=""></div>
+      <div class="tname">Mr. Danish</div>
+      <div class="trole">BTEC Business</div>
+    </div>
+  </div>
+  <div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div>
+</div></section>
+
+<!-- S28 - CLOSING -->
+<section class="slide s-full s-cover bg-dk"><div class="cover-img"><img data-key="campus_aerial" alt=""><div class="img-overlay" style="background:rgba(15,61,58,.88)"></div></div><div class="deco"><div class="d1"></div><div class="d2"></div></div><div class="s-body"><p class="kk kk-g an">Pearson BTEC International · Level 3</p><h2 class="tt an" style="font-size:2.6em;max-width:13ch">Welcome to BTEC.<br>Let's Get Started.</h2><p class="sub an" style="max-width:32ch">Two years. One qualification. Built by doing.</p><p class="sub an" style="margin-top:auto;font-size:.8em">Check your timetable. Note your teachers' availability hours.<br>Any questions - ask now, or during availability hours.</p></div><div class="sf"><span>Pak-Turk Maarif Chak Shahzad Boys Campus · BTEC Induction</span><span></span></div></section>
+
+</div></div></div>
+
+<div class="watermark" id="wm">Prepared by Qasim Mushtaq<br>BTEC Coordinator</div>
+
+<button class="outline-btn" id="olBtn" aria-label="Slide outline"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Outline</button>
+
+<div class="outline-ov" id="olOv">
+  <div class="outline-panel">
+    <div class="outline-head"><span>Jump to Slide</span><button class="outline-close" id="olClose" aria-label="Close">×</button></div>
+    <div class="outline-list" id="olList"></div>
+  </div>
+</div>
+
+<nav class="nav"><button id="pb" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ds" id="ds"></div><span class="ct" id="ct">1 / 28</span><button id="nb" aria-label="Next"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
+
+<script>
+(function(){
+  // Inject images from IMAGES config
+  document.querySelectorAll('img[data-key]').forEach(function(img){
+    var k = img.getAttribute('data-key');
+    if(IMAGES[k]) img.src = IMAGES[k];
+    else img.style.display = 'none';
+  });
+
+  var t=document.getElementById('track'),ss=[].slice.call(t.children),N=ss.length,c=0;
+  var pb=document.getElementById('pb'),nb=document.getElementById('nb'),ct=document.getElementById('ct'),pf=document.getElementById('pf'),dc=document.getElementById('ds');
+
+  // Build dots
+  ss.forEach(function(_,i){var d=document.createElement('button');d.className='d';d.onclick=function(){go(i)};dc.appendChild(d)});
+  var dots=[].slice.call(dc.children);
+
+  // Build outline list
+  var olList=document.getElementById('olList'),olOv=document.getElementById('olOv'),olBtn=document.getElementById('olBtn'),olClose=document.getElementById('olClose');
+  var olBtns=[];
+  ss.forEach(function(s,i){
+    var h=s.querySelector('.tt');
+    var title=h?h.textContent.replace(/\s+/g,' ').trim():'Slide '+(i+1);
+    var btn=document.createElement('button');
+    btn.innerHTML='<span class="ol-num">'+(i+1<10?'0':'')+(i+1)+'</span><span class="ol-title">'+title+'</span>';
+    btn.onclick=function(){go(i);closeOl()};
+    olList.appendChild(btn);
+    olBtns.push(btn);
+  });
+
+  function openOl(){olOv.classList.add('open');updateOlActive()}
+  function closeOl(){olOv.classList.remove('open')}
+  function updateOlActive(){olBtns.forEach(function(b,j){b.classList.toggle('ol-active',j===c)})}
+
+  olBtn.onclick=openOl;
+  olClose.onclick=closeOl;
+  olOv.onclick=function(e){if(e.target===olOv)closeOl()};
+
+  function go(i){
+    c=Math.max(0,Math.min(N-1,i));
+    t.style.transform='translateX(-'+(c*100)+'%)';
+    ss.forEach(function(s,j){s.classList.toggle('is-on',j===c)});
+    dots.forEach(function(d,j){d.classList.toggle('on',j===c)});
+    ct.textContent=(c+1)+' / '+N;
+    pf.style.width=((c+1)/N*100)+'%';
+    pb.disabled=c===0;nb.disabled=c===N-1;
+    updateOlActive();
+    // Update watermark color for dark/light slides
+    var wm=document.getElementById('wm');
+    var isDark=ss[c].classList.contains('bg-dk')||ss[c].classList.contains('bg-tl')||ss[c].classList.contains('s-cover');
+    wm.style.color=isDark?'rgba(242,240,232,.3)':'rgba(26,38,32,.35)';
+  }
+
+  pb.onclick=function(){go(c-1)};
+  nb.onclick=function(){go(c+1)};
+
+  document.onkeydown=function(e){
+    if(e.key==='Escape'){closeOl();return}
+    if(olOv.classList.contains('open'))return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(c+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(c-1)}
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(N-1);
+    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+    else if(e.key==='o'||e.key==='O'){openOl()}
+  };
+
+  // Touch swipe
+  var tx=null;
+  t.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+  t.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){d<0?go(c+1):go(c-1)}tx=null},{passive:true});
+
+  go(0);
+})();
+</script>
+</body>
+</html>
